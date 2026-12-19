@@ -38,6 +38,12 @@ We have the parameter **Maxium hops** to control the degree of autoregressive in
 * More AR does not always better: AR is data hungry.
 * You can easily test diffusion only option ! Just set maxium hops = 0!
   
+### Connectivity of block prefixes
+
+Equation (3) in the [paper](https://arxiv.org/abs/2402.03687) describes a design goal for the structural order: each prefix should induce a connected graph. The peeling algorithm can produce a disconnected prefix even when the input graph is connected.
+
+For example, take two disjoint four-vertex cliques and add a ninth vertex adjacent to exactly one vertex in each clique. With `max_hops=1`, the new vertex has degree 2 and is removed first. All eight remaining vertices then have degree 3 and are removed together. Reversing the removal order puts both cliques in the first block, so that prefix is disconnected. Proposition 3.1 concerns permutation equivariance, which still holds for this ordering.
+
 ## Installation
 See [setup.sh](https://github.com/LingxiaoShawn/Pard/blob/main/setup.sh) for installing the package. Most packages can be installed with newest version. If you meet a problem, submit an issue and we will try to update the coode for the newest environment.  
 
